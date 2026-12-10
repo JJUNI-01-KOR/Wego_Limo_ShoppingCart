@@ -1,7 +1,31 @@
 items:
-  - {id: 1, name: 사과, color: red, x: 1.0, y: 0.5}
-  - {id: 2, name: 당근, color: orange, x: 1.5, y: 0.5}
-  - {id: 3, name: 바나나우유, color: yellow, x: 2.0, y: 0.5}
-  - {id: 4, name: 상추, color: green, x: 1.0, y: -0.5}
-  - {id: 5, name: 생수, color: blue, x: 1.5, y: -0.5}
-  - {id: 6, name: 포도잼, color: purple, x: 2.0, y: -0.5}
+- id: 1
+  name: 사과
+  color: red
+  x: 4.4
+  y: -0.46
+- id: 2
+  name: 당근
+  color: orange
+  x: 7.48
+  y: 2.33
+- id: 3
+  name: 바나나우유
+  color: yellow
+  x: 5.62
+  y: -2.84
+- id: 4
+  name: 상추
+  color: green
+  x: 9.3
+  y: -7.75
+- id: 5
+  name: 생수
+  color: blue
+  x: 11.09
+  y: -0.2
+- id: 6
+  name: 포도잼
+  color: purple
+  x: 8.22
+  y: -4.65
