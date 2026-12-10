@@ -1,5 +1,7 @@
 import math
 
+from rclpy.qos import qos_profile_sensor_data
+
 import rclpy
 from geometry_msgs.msg import PoseStamped, Twist
 from rclpy.node import Node
@@ -19,7 +21,7 @@ class FollowController(Node):
         self.pub = self.create_publisher(Twist, 'cmd_vel_follow', 10)
         # 받는 것: 사람 위치, LiDAR, 카트 상태
         self.create_subscription(PoseStamped, 'target/pose', self.on_target, 10)
-        self.create_subscription(LaserScan, 'scan', self.on_scan, 10)
+        self.create_subscription(LaserScan, 'scan', self.on_scan, qos_profile_sensor_data)
         self.create_subscription(String, 'cart/state', self.on_state, 10)
 
         # 콜백이 채워 두는 최신 값들
