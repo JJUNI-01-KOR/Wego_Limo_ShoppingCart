@@ -1,0 +1,16 @@
+twist_mux:
+  ros__parameters:
+    topics:
+      follow:
+        topic: cmd_vel_follow
+        timeout: 0.5      # 0.5초 안에 새 명령 없으면 무시
+        priority: 10
+      nav:
+        topic: cmd_vel_nav
+        timeout: 0.5
+        priority: 20
+    locks:
+      e_stop:
+        topic: e_stop     # true면 모든 출력 차단
+        timeout: 0.0
+        priority: 255
