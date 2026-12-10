@@ -2,8 +2,8 @@ items:
 - id: 1
   name: 사과
   color: red
-  x: 4.4
-  y: -0.46
+  x: 3.95
+  y: -0.35
 - id: 2
   name: 당근
   color: orange
