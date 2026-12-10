@@ -13,6 +13,9 @@ class TargetDetector(Node):
         # 파라미터: 따라갈 마커 ID, 실제 마커 한 변 길이(m)
         self.target_id = self.declare_parameter('target_id', 0).value
         self.marker_len = self.declare_parameter('marker_length', 0.10).value
+        # [PR7] 카메라 장착 위치 (base_link → camera_mount, URDF 값)
+        self.off_x = self.declare_parameter('cam_offset_x', 0.2).value   # 로봇 중심보다 앞 [m]
+        self.off_y = self.declare_parameter('cam_offset_y', 0.1).value   # 로봇 중심보다 왼쪽 [m]
 
         self.bridge = CvBridge()
         self.K = None      # 카메라 내부 행렬 (초점거리, 중심점)
@@ -33,7 +36,9 @@ class TargetDetector(Node):
         self.pub = self.create_publisher(PoseStamped, 'target/pose', 10)
         self.create_subscription(CameraInfo, '/camera/camera/color/camera_info', self.on_info, 10)
         self.create_subscription(Image, '/camera/camera/color/image_raw', self.on_image, 10)
-        self.get_logger().info(f'target_detector 시작 (ID {self.target_id}, {self.marker_len} m)')
+        self.get_logger().info(
+            f'target_detector 시작 (ID {self.target_id}, {self.marker_len} m, '
+            f'카메라 오프셋 x={self.off_x}, y={self.off_y})')
 
     def on_info(self, msg):
         # 카메라 보정값은 한 번만 받으면 됨
@@ -65,11 +70,12 @@ class TargetDetector(Node):
             cx, _, cz = tvec.flatten()   # 카메라 좌표: x 오른쪽, z 앞
 
             # 3. 로봇 좌표로 변환: x 앞, y 왼쪽
+            # [PR7] 카메라가 로봇 중심에서 떨어진 만큼 더해 줘야 진짜 base_link 기준이 됨
             out = PoseStamped()
             out.header.stamp = msg.header.stamp
             out.header.frame_id = 'base_link'
-            out.pose.position.x = float(cz)
-            out.pose.position.y = float(-cx)
+            out.pose.position.x = float(cz) + self.off_x
+            out.pose.position.y = float(-cx) + self.off_y
             out.pose.orientation.w = 1.0
             self.pub.publish(out)
             return
